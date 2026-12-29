@@ -62,3 +62,7 @@ function rewardAd(){const say=t=>{const m=document.querySelector('#adm');if(m)m.
  if(!ADSENSE)return say('الإعلانات غير مفعّلة بعد.');say('جارٍ تحميل الإعلان...');
  adBreak({type:'reward',name:'coins40',beforeReward:show=>show(),adDismissed:()=>say('أكمل الإعلان لتحصل على العملات.'),
   adViewed:()=>{J.save.coins+=40;J.store();J.home()},adBreakDone:i=>{if(i.breakStatus!='viewed'&&i.breakStatus!='dismissed')say('لا يوجد إعلان متاح الآن.')}})}
+
+/* قناة يوتيوب: ضع رابط قناتك هنا ليظهر الزر في الشاشة الرئيسية */
+const YOUTUBE='https://www.youtube.com/@bassira-hikayat';
+addEventListener('DOMContentLoaded',()=>{const old=window.menuExtra;window.menuExtra=()=>{old();if(YOUTUBE)document.querySelector('.menu').insertAdjacentHTML('beforeend',`<a href="${YOUTUBE}" target="_blank" rel="noopener"><button>▶️ تابع قناتنا على يوتيوب</button></a>`)};J.home()});
