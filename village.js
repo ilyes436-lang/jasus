@@ -1,0 +1,10 @@
+/* مشهد القرية: بيوت ونائمون ليلًا، وحلقة مغلقة نهارًا */
+window.stage=(g,list,night,wake)=>{const e=s=>J.esc(s),ids=new Set(list.map(x=>x.i)),n=g.p.length,cols=n>12?5:4,H=night?110+Math.ceil(n/cols)*92:400;
+const people=g.p.map((p,i)=>{let x,y,art;const col=`hsl(${i*67%360} 45% 45%)`,head='<circle cy="-14" r="9" fill="#e8b98f"/><path d="M-10-17q10-16 20 0z" fill="#eee"/>';
+ if(night){const w=400/cols;x=w*(i%cols+.5);y=150+(i/cols|0)*92;
+  art=`<path d="M-32-22L0-48 32-22z" fill="#6b3a2e"/><rect x="-28" y="-22" width="56" height="50" fill="#a97c52"/><rect x="-20" y="-14" width="40" height="34" rx="6" fill="#f6cf73"/>`+(p.alive?`<g transform="translate(-7 14)">${head}</g><path d="M-6 6h24v14h-24z" fill="${col}"/><text x="8" y="-2" font-size="11">💤</text>`:'<text y="10" font-size="20">🕯️</text>')}
+ else{const a=i/n*2*Math.PI-Math.PI/2;x=200+155*Math.cos(a);y=200+155*Math.sin(a);
+  art=p.alive?`<g class="${wake?'wake':''}" style="animation-delay:${i*.1}s"><path d="M-13 16q0-24 13-24t13 24z" fill="${col}"/><ellipse cy="16" rx="17" ry="5" fill="${col}"/>${head}</g>`:'<text y="8" font-size="22">🪦</text>'}
+ const can=ids.has(p.i);
+ return `<g transform="translate(${x} ${y})" ${can?`data-i="${p.i}" style="cursor:pointer"`:''}>${art}${can?'<circle class="mark" r="28" fill="transparent" stroke="#ff4d4d" stroke-width="3" stroke-dasharray="7 5"/>':''}<text y="34" text-anchor="middle" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${i+1}. ${e(p.name)}${p.human?' (أنت)':''}</text></g>`}).join('');
+return `<svg viewBox="0 0 400 ${H}" style="width:100%;max-height:70vh;background:${night?'#10123a':'#b98a55'};border-radius:16px">`+(night?'<circle cx="350" cy="36" r="20" fill="#f7e6a0"/><circle cx="342" cy="30" r="18" fill="#10123a"/><path d="M0 100Q60 40 140 100z" fill="#05061a"/><text x="50" y="68" font-size="30">🐺</text>':'<circle cx="200" cy="200" r="155" fill="none" stroke="#6b4527" stroke-width="3"/><text x="200" y="212" text-anchor="middle" font-size="40">🔥</text>')+people+'</svg>'};
